@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogo Simpsons API</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+<header class="bg-warning text-center text-dark p-3">
+    <h2>Catalogo de Personajes Simpsons</h2>
+</header>
+
+<section class="container-fluid" id="contenedor">
+
+    
+    <div class="row mt-4">
+
+        
+        <div class="col-md-4">
+            <input type="text"
+                   class="form-control"
+                   placeholder="Buscar por nombre..."
+                   v-model="busquedaNombre">
+        </div>
+
+    
+        <div class="col-md-4">
+            <select class="form-select"
+                    v-model="filtroGenero">
+                <option value="">Todos los generos</option>
+                <option value="Male">Masculino</option>
+                <option value="Female">Femenino</option>
+            </select>
+        </div>
+
+        
+        <div class="col-md-4">
+            <button class="btn btn-danger w-100"
+                    @click="limpiarFiltros">
+                Limpiar filtros
+            </button>
+        </div>
+
+    </div>
+
+
+    <div class="progress mt-4">
+        <div class="progress-bar bg-success"
+             role="progressbar"
+             :style="{ width: porcentaje + '%' }">
+             {{ porcentaje }}%
+        </div>
+    </div>
+
+    
+    <div class="text-center mt-2">
+        Mostrando {{ personajesFiltrados.length }} de {{ personajes.length }} personajes
+    </div>
+
+    
+    <div class="alert alert-danger mt-3"
+         v-if="personajesFiltrados.length === 0">
+        No se encontraron personajes
+    </div>
+
+    
+    <div class="row mt-4">
+
+        <div class="col-md-3 mb-4"
+             v-for="personaje in personajesFiltrados"
+             :key="personaje.id">
+
+            <div class="card h-100 shadow">
+
+                <img :src="personaje.portrait_path"
+                     class="card-img-top"
+                     :alt="personaje.name">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        {{ personaje.name }}
+                    </h5>
+
+                    <p>Edad: {{ personaje.age }}</p>
+
+                    <p>
+                        Género:
+                        <span class="badge bg-primary">
+                            {{ personaje.gender }}
+                        </span>
+                    </p>
+
+                    <button class="btn btn-warning w-100"
+                            @click="verMas(personaje)">
+                        Ver Detalle
+                    </button>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <div v-if="mostrarModal"
+         class="modal-overlay">
+
+        <div class="modal-contenido">
+
+            <h4>{{ personajeSeleccionado.name }}</h4>
+
+            <img :src="personajeSeleccionado.portrait_path"
+                 class="img-fluid mb-3">
+
+            <p><strong>Edad:</strong> {{ personajeSeleccionado.age }}</p>
+            <p><strong>Genero:</strong> {{ personajeSeleccionado.gender }}</p>
+            <p><strong>Fecha nacimiento:</strong> {{ personajeSeleccionado.birthdate }}</p>
+
+            <button class="btn btn-danger w-100 mt-3"
+                    @click="cerrarModal">
+                Cerrar
+            </button>
+
+        </div>
+    </div>
+
+</section>
+
+<script src="js/vue3.js"></script>
+<script src="js/axios.min.js"></script>
+<script src="js/funciones.js"></script>
+
+</body>
+</html>
